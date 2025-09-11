@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> - Modern Blog</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <%- include('../partials/navbar') %>
+    
+    <main class="main-content">
+        <div class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">Discover Amazing Stories</h1>
+                <p class="hero-subtitle">Explore a world of ideas, insights, and inspiration from our community of writers</p>
+                <% if (user) { %>
+                    <a href="/articles/new" class="btn btn-primary btn-large">
+                        <i class="fas fa-pen"></i>
+                        Start Writing
+                    </a>
+                <% } else { %>
+                    <a href="/register" class="btn btn-primary btn-large">
+                        <i class="fas fa-user-plus"></i>
+                        Join Our Community
+                    </a>
+                <% } %>
+            </div>
+        </div>
+        
+        <section class="articles-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Latest Articles</h2>
+                    <p class="section-subtitle">Fresh perspectives and engaging content from our writers</p>
+                </div>
+                
+                <% if (articles.length > 0) { %>
+                    <div class="articles-grid">
+                        <% articles.forEach((article, index) => { %>
+                            <article class="article-card <%= index === 0 ? 'featured' : '' %>">
+                                <div class="article-header">
+                                    <div class="article-meta">
+                                        <div class="author-info">
+                                            <div class="author-avatar">
+                                                <%= article.author.username.charAt(0).toUpperCase() %>
+                                            </div>
+                                            <div class="author-details">
+                                                <span class="author-name"><%= article.author.username %></span>
+                                                <span class="article-date"><%= new Date(article.createdAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) %></span>
+                                            </div>
+                                        </div>
+                                        <div class="article-stats">
+                                            <span class="stat-item">
+                                                <i class="fas fa-eye"></i>
+                                                <%= article.views %>
+                                            </span>
+                                            <span class="stat-item">
+                                                <i class="fas fa-comments"></i>
+                                                <%= article.commentCount %>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="article-content">
+                                    <h3 class="article-title">
+                                        <a href="/articles/<%= article._id %>"><%= article.title %></a>
+                                    </h3>
+                                    <% if (article.summary) { %>
+                                        <p class="article-summary"><%= article.summary %></p>
+                                    <% } else { %>
+                                        <p class="article-summary"><%= article.content.substring(0, 150) %>...</p>
+                                    <% } %>
+                                    
+                                    <% if (article.tags && article.tags.length > 0) { %>
+                                        <div class="article-tags">
+                                            <% article.tags.slice(0, 3).forEach(tag => { %>
+                                                <span class="tag"># <%= tag %></span>
+                                            <% }) %>
+                                        </div>
+                                    <% } %>
+                                </div>
+                                
+                                <div class="article-footer">
+                                    <a href="/articles/<%= article._id %>" class="read-more-btn">
+                                        Read More
+                                        <i class="fas fa-arrow-right"></i>
+                                    </a>
+                                    <span class="reading-time">
+                                        <i class="fas fa-clock"></i>
+                                        <%= article.readingTime %> min read
+                                    </span>
+                                </div>
+                            </article>
+                        <% }) %>
+                    </div>
+                    
+                    <!-- Pagination -->
+                    <% if (totalPages > 1) { %>
+                        <div class="pagination">
+                            <% if (hasPreviousPage) { %>
+                                <a href="?page=<%= previousPage %>" class="pagination-btn">
+                                    <i class="fas fa-chevron-left"></i>
+                                    Previous
+                                </a>
+                            <% } %>
+                            
+                            <div class="pagination-numbers">
+                                <% for (let i = 1; i <= totalPages; i++) { %>
+                                    <a href="?page=<%= i %>" class="pagination-number <%= currentPage === i ? 'active' : '' %>">
+                                        <%= i %>
+                                    </a>
+                                <% } %>
+                            </div>
+                            
+                            <% if (hasNextPage) { %>
+                                <a href="?page=<%= nextPage %>" class="pagination-btn">
+                                    Next
+                                    <i class="fas fa-chevron-right"></i>
+                                </a>
+                            <% } %>
+                        </div>
+                    <% } %>
+                <% } else { %>
+                    <div class="empty-state">
+                        <div class="empty-icon">
+                            <i class="fas fa-newspaper"></i>
+                        </div>
+                        <h3 class="empty-title">No Articles Yet</h3>
+                        <p class="empty-text">Be the first to share your story with the community!</p>
+                        <% if (user) { %>
+                            <a href="/articles/new" class="btn btn-primary">
+                                <i class="fas fa-pen"></i>
+                                Write Your First Article
+                            </a>
+                        <% } else { %>
+                            <a href="/register" class="btn btn-primary">
+                                <i class="fas fa-user-plus"></i>
+                                Join to Start Writing
+                            </a>
+                        <% } %>
+                    </div>
+                <% } %>
+            </div>
+        </section>
+    </main>
+    
+    <%- include('../partials/footer') %>
+    
+    <script src="/js/main.js"></script>
+</body>
+</html>

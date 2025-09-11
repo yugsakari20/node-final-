@@ -1,0 +1,54 @@
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3 class="footer-title">ModernBlog</h3>
+                <p class="footer-text">A platform for sharing ideas, stories, and knowledge with the world.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h4 class="footer-subtitle">Quick Links</h4>
+                <div class="footer-links">
+                    <a href="/articles" class="footer-link">All Articles</a>
+                    <% if (user) { %>
+                        <a href="/articles/my" class="footer-link">My Articles</a>
+                        <a href="/articles/new" class="footer-link">Write Article</a>
+                    <% } else { %>
+                        <a href="/login" class="footer-link">Login</a>
+                        <a href="/register" class="footer-link">Register</a>
+                    <% } %>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h4 class="footer-subtitle">Categories</h4>
+                <div class="footer-links">
+                    <a href="#" class="footer-link">Technology</a>
+                    <a href="#" class="footer-link">Lifestyle</a>
+                    <a href="#" class="footer-link">Travel</a>
+                    <a href="#" class="footer-link">Business</a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h4 class="footer-subtitle">Support</h4>
+                <div class="footer-links">
+                    <a href="#" class="footer-link">Help Center</a>
+                    <a href="#" class="footer-link">Contact Us</a>
+                    <a href="#" class="footer-link">Privacy Policy</a>
+                    <a href="#" class="footer-link">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2025 ModernBlog. All rights reserved.</p>
+        </div>
+    </div>
+</footer>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> - Modern Blog</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <%- include('../partials/navbar') %>
+    
+    <main class="main-content">
+        <div class="page-header">
+            <div class="container">
+                <div class="header-content">
+                    <h1 class="page-title">
+                        <i class="fas fa-<%= isEdit ? 'edit' : 'plus' %>"></i>
+                        <%= isEdit ? 'Edit Article' : 'Create New Article' %>
+                    </h1>
+                    <p class="page-subtitle">
+                        <%= isEdit ? 'Update your article content' : 'Share your thoughts with the world' %>
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <section class="form-section">
+            <div class="container">
+                <div class="form-container">
+                    <% if (errors.length > 0) { %>
+                        <div class="alert alert-danger">
+                            <ul>
+                                <% errors.forEach(error => { %>
+                                    <li><%= error.msg %></li>
+                                <% }) %>
+                            </ul>
+                        </div>
+                    <% } %>
+                    
+                    <form action="/articles/<%= isEdit ? article._id + '/edit' : 'new' %>" method="POST" class="article-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="title" class="form-label">
+                                    <i class="fas fa-heading"></i>
+                                    Title *
+                                </label>
+                                <input 
+                                    type="text" 
+                                    id="title" 
+                                    name="title" 
+                                    class="form-input" 
+                                    value="<%= article ? article.title : '' %>" 
+                                    required
+                                    placeholder="Enter an engaging title for your article"
+                                    maxlength="200"
+                                >
+                                <small class="form-hint">A compelling title helps readers discover your content</small>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="summary" class="form-label">
+                                    <i class="fas fa-align-left"></i>
+                                    Summary
+                                </label>
+                                <textarea 
+                                    id="summary" 
+                                    name="summary" 
+                                    class="form-textarea" 
+                                    rows="3"
+                                    placeholder="Write a brief summary (optional)"
+                                    maxlength="500"
+                                ><%= article ? article.summary : '' %></textarea>
+                                <small class="form-hint">A short description that appears in article previews</small>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="content" class="form-label">
+                                    <i class="fas fa-file-text"></i>
+                                    Content *
+                                </label>
+                                <textarea 
+                                    id="content" 
+                                    name="content" 
+                                    class="form-textarea content-editor" 
+                                    rows="15"
+                                    required
+                                    placeholder="Start writing your article here..."
+                                ><%= article ? article.content : '' %></textarea>
+                                <small class="form-hint">Use Markdown for formatting. Minimum 50 characters required.</small>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="tags" class="form-label">
+                                    <i class="fas fa-tags"></i>
+                                    Tags
+                                </label>
+                                <input 
+                                    type="text" 
+                                    id="tags" 
+                                    name="tags" 
+                                    class="form-input" 
+                                    value="<%= article && article.tags ? article.tags.join(', ') : '' %>"
+                                    placeholder="e.g., technology, lifestyle, travel"
+                                >
+                                <small class="form-hint">Separate tags with commas. Tags help categorize your content.</small>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <div class="checkbox-container">
+                                    <label class="checkbox-label">
+                                        <input 
+                                            type="checkbox" 
+                                            id="published" 
+                                            name="published" 
+                                            class="form-checkbox"
+                                            <%= article && article.published ? 'checked' : 'checked' %>
+                                        >
+                                        <span class="checkbox-custom"></span>
+                                        <span class="checkbox-text">
+                                            <i class="fas fa-globe"></i>
+                                            Publish immediately
+                                        </span>
+                                    </label>
+                                    <small class="form-hint">Uncheck to save as draft</small>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary btn-large">
+                                <i class="fas fa-<%= isEdit ? 'save' : 'rocket' %>"></i>
+                                <%= isEdit ? 'Update Article' : 'Publish Article' %>
+                            </button>
+                            <a href="<%= isEdit ? '/articles/' + article._id : '/articles/my' %>" class="btn btn-outline btn-large">
+                                <i class="fas fa-times"></i>
+                                Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="writing-tips">
+                    <h3><i class="fas fa-lightbulb"></i> Writing Tips</h3>
+                    <ul>
+                        <li><strong>Engaging Title:</strong> Make it descriptive and compelling</li>
+                        <li><strong>Clear Structure:</strong> Use headings and paragraphs to organize content</li>
+                        <li><strong>Relevant Tags:</strong> Help readers find your content</li>
+                        <li><strong>Proofread:</strong> Check for spelling and grammar before publishing</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <%- include('../partials/footer') %>
+    
+    <script src="/js/main.js"></script>
+</body>
+</html>

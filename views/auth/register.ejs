@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> - Modern Blog</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="auth-page">
+    <%- include('../partials/navbar') %>
+    
+    <main class="auth-main">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <h1 class="auth-title">
+                        <i class="fas fa-user-plus"></i>
+                        Create Account
+                    </h1>
+                    <p class="auth-subtitle">Join our community of writers and readers</p>
+                </div>
+                
+                <% if (errors.length > 0) { %>
+                    <div class="alert alert-danger">
+                        <ul>
+                            <% errors.forEach(error => { %>
+                                <li><%= error.msg %></li>
+                            <% }) %>
+                        </ul>
+                    </div>
+                <% } %>
+                
+                <form action="/register" method="POST" class="auth-form">
+                    <div class="form-group">
+                        <label for="username" class="form-label">
+                            <i class="fas fa-user"></i>
+                            Username
+                        </label>
+                        <input 
+                            type="text" 
+                            id="username" 
+                            name="username" 
+                            class="form-input" 
+                            value="<%= formData.username || '' %>"
+                            required
+                            placeholder="Choose a unique username"
+                            minlength="3"
+                            maxlength="50"
+                            pattern="[a-zA-Z0-9_]+"
+                            title="Username can only contain letters, numbers, and underscores"
+                        >
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email" class="form-label">
+                            <i class="fas fa-envelope"></i>
+                            Email Address
+                        </label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            class="form-input" 
+                            value="<%= formData.email || '' %>"
+                            required
+                            placeholder="Enter your email address"
+                            autocomplete="email"
+                        >
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password" class="form-label">
+                            <i class="fas fa-lock"></i>
+                            Password
+                        </label>
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password" 
+                            class="form-input" 
+                            required
+                            placeholder="Create a strong password"
+                            minlength="6"
+                            autocomplete="new-password"
+                        >
+                        <small class="form-hint">Password must be at least 6 characters long</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="role" class="form-label">
+                            <i class="fas fa-user-tag"></i>
+                            Role
+                        </label>
+                        <select id="role" name="role" class="form-select">
+                            <option value="user" <%= (formData.role || 'user') === 'user' ? 'selected' : '' %>>
+                                Writer
+                            </option>
+                            <option value="admin" <%= formData.role === 'admin' ? 'selected' : '' %>>
+                                Administrator
+                            </option>
+                        </select>
+                        <small class="form-hint">Choose your account type</small>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-full">
+                        <i class="fas fa-user-plus"></i>
+                        Create Account
+                    </button>
+                </form>
+                
+                <div class="auth-divider">
+                    <span>or</span>
+                </div>
+                
+                <div class="auth-links">
+                    <p>Already have an account? 
+                        <a href="/login" class="auth-link">Sign in here</a>
+                    </p>
+                </div>
+            </div>
+            
+            <div class="auth-features">
+                <h3>Why join us?</h3>
+                <div class="features-list">
+                    <div class="feature-item">
+                        <i class="fas fa-pen-fancy"></i>
+                        <div>
+                            <h4>Express Yourself</h4>
+                            <p>Write and publish your thoughts</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-heart"></i>
+                        <div>
+                            <h4>Build Community</h4>
+                            <p>Connect with like-minded people</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-trophy"></i>
+                        <div>
+                            <h4>Grow Your Audience</h4>
+                            <p>Reach readers around the world</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <script src="/js/main.js"></script>
+</body>
+</html>

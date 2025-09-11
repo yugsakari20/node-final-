@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> - Modern Blog</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <%- include('../partials/navbar') %>
+    
+    <main class="main-content">
+        <div class="profile-header">
+            <div class="container">
+                <div class="profile-hero">
+                    <div class="profile-avatar-large">
+                        <%= profileUser.username.charAt(0).toUpperCase() %>
+                    </div>
+                    <div class="profile-info">
+                        <h1 class="profile-name"><%= profileUser.fullName %></h1>
+                        <p class="profile-username">@<%= profileUser.username %></p>
+                        <div class="profile-meta">
+                            <span class="meta-item">
+                                <i class="fas fa-calendar"></i>
+                                Joined <%= new Date(profileUser.createdAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long' }) %>
+                            </span>
+                            <span class="meta-item">
+                                <i class="fas fa-newspaper"></i>
+                                <%= profileUser.articles.length %> Articles
+                            </span>
+                            <span class="meta-item role-<%= profileUser.role %>">
+                                <i class="fas fa-<%= profileUser.role === 'admin' ? 'crown' : 'user' %>"></i>
+                                <%= profileUser.role === 'admin' ? 'Administrator' : 'Writer' %>
+                            </span>
+                        </div>
+                        <% if (profileUser.profile && profileUser.profile.bio) { %>
+                            <p class="profile-bio"><%= profileUser.profile.bio %></p>
+                        <% } %>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <section class="profile-content">
+            <div class="container">
+                <div class="profile-tabs">
+                    <div class="tabs-nav">
+                        <button class="tab-btn active" data-tab="articles">
+                            <i class="fas fa-newspaper"></i>
+                            Articles
+                        </button>
+                        <button class="tab-btn" data-tab="stats">
+                            <i class="fas fa-chart-bar"></i>
+                            Statistics
+                        </button>
+                    </div>
+                    
+                    <div class="tab-content" id="articles-tab">
+                        <% if (profileUser.articles.length > 0) { %>
+                            <div class="profile-articles">
+                                <% profileUser.articles.slice(0, 6).forEach(article => { %>
+                                    <div class="profile-article-card">
+                                        <h3 class="article-title">
+                                            <a href="/articles/<%= article._id %>"><%= article.title %></a>
+                                        </h3>
+                                        <p class="article-summary">
+                                            <%= article.summary || article.content.substring(0, 120) + '...' %>
+                                        </p>
+                                        <div class="article-meta">
+                                            <span class="meta-item">
+                                                <i class="fas fa-calendar"></i>
+                                                <%= new Date(article.createdAt).toLocaleDateString() %>
+                                            </span>
+                                            <span class="meta-item">
+                                                <i class="fas fa-eye"></i>
+                                                <%= article.views %> views
+                                            </span>
+                                            <span class="meta-item">
+                                                <i class="fas fa-comments"></i>
+                                                <%= article.commentCount %> comments
+                                            </span>
+                                        </div>
+                                    </div>
+                                <% }) %>
+                                
+                                <% if (profileUser.articles.length > 6) { %>
+                                    <div class="show-more">
+                                        <a href="/articles?author=<%= profileUser._id %>" class="btn btn-outline">
+                                            View All Articles (<%= profileUser.articles.length %>)
+                                        </a>
+                                    </div>
+                                <% } %>
+                            </div>
+                        <% } else { %>
+                            <div class="empty-state">
+                                <div class="empty-icon">
+                                    <i class="fas fa-pen-alt"></i>
+                                </div>
+                                <h3 class="empty-title">No Articles Yet</h3>
+                                <p class="empty-text">
+                                    <% if (user && user._id.toString() === profileUser._id.toString()) { %>
+                                        Start sharing your thoughts with the world!
+                                    <% } else { %>
+                                        This writer hasn't published any articles yet.
+                                    <% } %>
+                                </p>
+                                <% if (user && user._id.toString() === profileUser._id.toString()) { %>
+                                    <a href="/articles/new" class="btn btn-primary">
+                                        <i class="fas fa-plus"></i>
+                                        Write Your First Article
+                                    </a>
+                                <% } %>
+                            </div>
+                        <% } %>
+                    </div>
+                    
+                    <div class="tab-content hidden" id="stats-tab">
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-newspaper"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3><%= profileUser.articles.length %></h3>
+                                    <p>Total Articles</p>
+                                </div>
+                            </div>
+                            
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-eye"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3>
+                                        <%= profileUser.articles.reduce((total, article) => total + (article.views || 0), 0) %>
+                                    </h3>
+                                    <p>Total Views</p>
+                                </div>
+                            </div>
+                            
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-comments"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3>
+                                        <%= profileUser.articles.reduce((total, article) => total + (article.commentCount || 0), 0) %>
+                                    </h3>
+                                    <p>Total Comments</p>
+                                </div>
+                            </div>
+                            
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-calendar"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3>
+                                        <%= Math.ceil((new Date() - new Date(profileUser.createdAt)) / (1000 * 60 * 60 * 24)) %>
+                                    </h3>
+                                    <p>Days Active</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <%- include('../partials/footer') %>
+    
+    <script src="/js/main.js"></script>
+    <script>
+        // Tab functionality
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tabId = btn.dataset.tab;
+                
+                // Remove active class from all tabs and buttons
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+                
+                // Add active class to clicked button and corresponding tab
+                btn.classList.add('active');
+                document.getElementById(tabId + '-tab').classList.remove('hidden');
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title %> - Modern Blog</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="auth-page">
+    <%- include('../partials/navbar') %>
+
+    <main class="auth-main">
+      <div class="auth-container">
+        <div class="auth-card">
+          <div class="auth-header">
+            <h1 class="auth-title">
+              <i class="fas fa-sign-in-alt"></i>
+              Welcome Back
+            </h1>
+            <p class="auth-subtitle">Sign in to your account to continue</p>
+          </div>
+
+          <% if (errors.length > 0) { %>
+          <div class="alert alert-danger">
+            <ul>
+              <% errors.forEach(error => { %>
+              <li><%= error.msg %></li>
+              <% }) %>
+            </ul>
+          </div>
+          <% } %>
+
+          <form action="/login" method="POST" class="auth-form">
+            <div class="form-group">
+              <label for="email" class="form-label">
+                <i class="fas fa-envelope"></i>
+                Email Address
+              </label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                class="form-input"
+                value="<%= formData.email || '' %>"
+                required
+                placeholder="Enter your email address"
+                autocomplete="email"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="password" class="form-label">
+                <i class="fas fa-lock"></i>
+                Password
+              </label>
+              <input
+                type="password"
+                id="password"
+                name="password"
+                class="form-input"
+                required
+                placeholder="Enter your password"
+                autocomplete="current-password"
+              />
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">
+              <i class="fas fa-sign-in-alt"></i>
+              Sign In
+            </button>
+          </form>
+
+          <div class="auth-divider">
+            <span>or</span>
+          </div>
+
+          <div class="auth-links">
+            <p>
+              Don't have an account?
+              <a href="/register" class="auth-link">Create one here</a>
+            </p>
+          </div>
+        </div>
+
+        <div class="auth-features">
+          <h3>Join our community</h3>
+          <div class="features-list">
+            <div class="feature-item">
+              <i class="fas fa-pen-alt"></i>
+              <div>
+                <h4>Write & Publish</h4>
+                <p>Share your ideas with the world</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <i class="fas fa-users"></i>
+              <div>
+                <h4>Connect</h4>
+                <p>Engage with other writers</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <i class="fas fa-chart-line"></i>
+              <div>
+                <h4>Track Performance</h4>
+                <p>See how your content performs</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="/js/main.js"></script>
+  </body>
+</html>
